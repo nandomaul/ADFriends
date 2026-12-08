@@ -1,12 +1,14 @@
-const files = ["assets/PdfWorkspace-B2ChSH2L.js","assets/PdfWorkspace-DW0WGjSJ.css","assets/Tools-BNfpt12w.js","assets/adf-demo-portraits-dLmOYBR4.webp","assets/adf-demo-portraits-expanded-8BRPGbf0.webp","assets/adf-directory-portraits-D80q8mZl.webp","assets/adf-favicon-Djc1yRPD.png","assets/adf-formal-wallpaper-BDWmtr6h.webp","assets/adf-mark-BSAUPPob.webp","assets/adf-sidebar-mark-D7A9HVvL.webp","assets/agent-actions-BEEtNW8l.webp","assets/approval-Bqz0cf6_.png","assets/archive-category-1-BY_bIrk2.webp","assets/archive-category-2-DdR4T19U.webp","assets/archive-category-3-BVpb1hmQ.webp","assets/contract-sikwv2Fx.png","assets/documentTools-CFixdKHf.js","assets/documentTools.worker-CtlhDbRw.js","assets/firebaseOfflineSdk-CgiJAoke.js","assets/index-BQBOYNhm.css","assets/index-D13aiP1R.js","assets/pdf.worker.min-C8PGFc0r.mjs","assets/pdfEditor-C9dZ3B8a.js","assets/pdfReader-kA90v0ie.js","assets/pdfToWord-DGn4dNhC.js","assets/personnel-team-photo-BvpN7yLO.webp","assets/personnel-team-popup-B-tbJ0iD.webp","assets/resources-J9Ggdfux.zip","assets/stamp-mRTNPSsh.png","assets/tool-compress-D5R5uW7D.webp","assets/tool-edit-DcDVKHE3.webp","assets/tool-extract-C3xAzf53.webp","assets/tool-merge-D9XQXuS6.webp","assets/tool-resize-DSsJ9a8P.webp","assets/tool-sign-Wbs475mO.webp","assets/tool-word-CeBUWXfR.webp","assets/tool-zip-A3IOwXOD.webp","assets/vault-category-1-CbGMMcBR.webp","assets/vault-category-2-DbtQVDxD.webp","assets/vault-category-3-CvAvhW9X.webp","index.html"];
-const release = "PER-127";
-const indexHash = "459ae6b832e14f77e47da64c7f4d1ed145552e8e2e04930ea79e7b3310826e3d";
+const files = ["assets/PdfWorkspace-DW0WGjSJ.css","assets/PdfWorkspace-aACzQwfI.js","assets/Tools-enZPdFoA.js","assets/adf-demo-portraits-dLmOYBR4.webp","assets/adf-demo-portraits-expanded-8BRPGbf0.webp","assets/adf-directory-portraits-D80q8mZl.webp","assets/adf-favicon-Djc1yRPD.png","assets/adf-formal-wallpaper-BDWmtr6h.webp","assets/adf-mark-BSAUPPob.webp","assets/adf-personnel-text-sc.ttf-U3g5_Ut-.zlib","assets/adf-personnel-text-sc.ttf-iooGZSVt.js","assets/adf-sidebar-mark-D7A9HVvL.webp","assets/agent-actions-BEEtNW8l.webp","assets/agent-welcome-pulse-CtuHxSQN.webp","assets/agent-welcome-pulse-still-Efpv0pxI.webp","assets/approval-Bqz0cf6_.png","assets/approval-Dkr1rQKv.webp","assets/approval@2x-Cz-nB5aa.webp","assets/archive-BJuTIKQi.webp","assets/archive-category-1-BY_bIrk2.webp","assets/archive-category-2-DdR4T19U.webp","assets/archive-category-3-BVpb1hmQ.webp","assets/archive@2x-CsqZVgR3.webp","assets/calendar-CTAwSfpn.webp","assets/calendar@2x-CQSiVDxM.webp","assets/contract-sikwv2Fx.png","assets/documentTools-BcjR3W-I.js","assets/documentTools.worker-CtlhDbRw.js","assets/draft-C9m9An9Q.webp","assets/draft@2x-zAogZEZS.webp","assets/firebaseOfflineSdk-fWe_FtlT.js","assets/fontkit.es-at9LpF5B.js","assets/index-Cu3IEtFI.css","assets/index-D85zZ4Od.js","assets/pdf.worker.min-C8PGFc0r.mjs","assets/pdfEditor-C5_jZ0Zz.js","assets/pdfReader-ChCT14Ss.js","assets/pdfToWord-B7z4hhr7.js","assets/personnel-team-photo-BvpN7yLO.webp","assets/personnel-team-popup-B-tbJ0iD.webp","assets/progress-PqEy6WyG.webp","assets/progress@2x-DVvaGFRi.webp","assets/resources-J9Ggdfux.zip","assets/stamp-mRTNPSsh.png","assets/tool-compress-D5R5uW7D.webp","assets/tool-edit-DcDVKHE3.webp","assets/tool-extract-C3xAzf53.webp","assets/tool-merge-D9XQXuS6.webp","assets/tool-resize-DSsJ9a8P.webp","assets/tool-sign-Wbs475mO.webp","assets/tool-word-CeBUWXfR.webp","assets/tool-zip-A3IOwXOD.webp","assets/tools-Eq6Qnigw.webp","assets/tools@2x-BMVG_hL-.webp","assets/vault-category-1-CbGMMcBR.webp","assets/vault-category-2-DbtQVDxD.webp","assets/vault-category-3-CvAvhW9X.webp","index.html"];
+const release = "PER-144";
+const indexHash = "04bc8c3113d4130d5f09fe7b36c2247b5a44cd19900cbcab85d2054577d99219";
 const scope = new URL(self.registration.scope);
 const prefix = `personnel-shell:${scope.pathname}:`;
-const key = prefix + "ade3a5d2d439008f603e";
+const key = prefix + "aaa8b833a479462fcfd0";
 const urls = new Set(files.map(file => new URL(file, scope).href));
 const indexUrl = new URL('index.html', scope);
 const assets = new URL('assets/', scope);
+// Precache and module requests can carry different Origin headers for the same built asset.
+const assetMatch = { ignoreVary: true };
 const priorCaches = async () => (await caches.keys()).filter(name => name.startsWith(prefix) && name !== key);
 
 self.addEventListener('install', event => {
@@ -21,7 +23,7 @@ self.addEventListener('install', event => {
     const previousKey = (await priorCaches()).at(-1);
     const previousCache = previousKey ? await caches.open(previousKey) : undefined;
     const downloads = await Promise.all([...urls].filter(url => url !== indexUrl.href).map(async url => {
-      const reused = await previousCache?.match(url);
+      const reused = await previousCache?.match(url, assetMatch);
       if (!reused) return new Request(url, { cache: 'force-cache' });
       await cache.put(url, reused);
     }));
@@ -56,12 +58,15 @@ self.addEventListener('fetch', event => {
       return (await (await caches.open(key)).match(indexUrl.href)) ?? Response.error();
     })());
   } else if (urls.has(url.href)) {
-    event.respondWith((async () => (await (await caches.open(key)).match(request)) ?? fetch(request))());
+    event.respondWith((async () => {
+      const cache = await caches.open(key);
+      return (await cache.match(request, url.href === indexUrl.href ? undefined : assetMatch)) ?? fetch(request);
+    })());
   } else if (url.origin === assets.origin && url.pathname.startsWith(assets.pathname)) {
     event.respondWith((async () => {
       const previous = await priorCaches();
       for (const name of previous.reverse()) {
-        const response = await (await caches.open(name)).match(request);
+        const response = await (await caches.open(name)).match(request, assetMatch);
         if (response) return response;
       }
       return fetch(request);
